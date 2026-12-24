@@ -8,8 +8,8 @@ def pkgVersion = new JsonSlurper().parse(file('../../package.json')).version
 def (vMajor, vMinor, vPatch) = pkgVersion.tokenize('.').collect { it.replaceAll(/[^0-9].*/, '') as int }
 def pkgVersionCode = vMajor * 10000 + vMinor * 100 + vPatch
 
-// Release signing, from the environment (CI secrets). Without them the
-// release APK is built unsigned. The keystore must never be committed.
+// Release signing, from the environment, for local builds only. Without it the
+// release APK is built unsigned; CI signs that in a separate job. The keystore must never be committed.
 def keystorePath = System.getenv('GOI_KEYSTORE')
 def keystorePassword = System.getenv('GOI_KEYSTORE_PASSWORD')
 def keyAliasName = System.getenv('GOI_KEY_ALIAS') ?: 'goi'

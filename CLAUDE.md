@@ -27,7 +27,7 @@ cd android && ./gradlew assembleRelease           # needs the Android SDK (see H
 
 Playwright is not a dependency. `e2e/runthrough.cjs` uses `require('playwright')` from the environment.
 
-Before calling work done: `npm test`, `npm run build:e2e`, `npm run e2e` all green. Pushing to `main` deploys to GitHub Pages via `.github/workflows/deploy.yml`.
+Before calling work done: `npm test`, `npm run build:e2e`, `npm run e2e` all green. Pushing to `main` deploys nothing; the website workflow (`.github/workflows/deploy.yml`) runs only by hand.
 
 ## Layout
 
@@ -100,7 +100,7 @@ Before calling work done: `npm test`, `npm run build:e2e`, `npm run e2e` all gre
 - **ML Kit's usage reports are blocked by `android/app/src/main/res/xml/network_security_config.xml`** (both `firebaselogging` hosts pinned to an impossible key). The owner approved ML Kit only on that condition. After upgrading ML Kit, re-check the hosts its `transport-backend-cct` dependency uses (they are stored as two interleaved strings) and update the file.
 - **APK speech uses offline voices only** (`Speech.offlineJapanese`: Japanese, not network-required, installed). Don't fall back to a network voice.
 - **APK versions:** `package.json`'s version becomes versionName and versionCode (`major*10000 + minor*100 + patch`). Raise it for every APK release; Android refuses a lower versionCode as an update.
-- **The release signing key is never committed.** The workflow pins its certificate SHA-256; a different key fails the build.
+- **The release signing key is never committed.** The workflow pins its certificate SHA-256; a different key fails the build. Only the `sign` job in `android.yml` may see the key or hold write access, and it must never run npm, Gradle or project code.
 - **The deinflection table is the app's own.** Don't paste in Yomitan's or another GPL project's rules.
 
 ## Conventions

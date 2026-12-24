@@ -10,7 +10,7 @@ A personal, offline-first Japanese vocabulary trainer. Installable PWA, one code
 - Tap any word in an example sentence to see whether it is already in the deck, and add it if not.
 - Capture: get Japanese text out of a photo, screenshot or video frame on the device, then pick words from it.
 
-Live at **https://bunt3.github.io/goi-app/**
+The Android app is the version in use. The website (https://bunt3.github.io/goi-app/) is retired and works only while it is published; see [Deploying to GitHub Pages](#deploying-to-github-pages).
 
 ## Contents
 
@@ -78,12 +78,12 @@ Playwright is deliberately not a project dependency. Install it once with `npm i
 
 ## Deploying to GitHub Pages
 
-The workflow in `.github/workflows/deploy.yml` runs the tests, builds, and publishes `dist/` on every push to `main`.
+The workflow in `.github/workflows/deploy.yml` runs the tests, builds, and publishes `dist/`. It runs only by hand (Actions → Deploy to GitHub Pages → Run workflow), and on GitHub's free plan it needs the repository to be public.
 
 One-time setup in the repository on GitHub:
 
 1. **Settings → Pages → Build and deployment → Source: GitHub Actions.** Without this the workflow's `configure-pages` step fails.
-2. Push to `main` (or run the workflow by hand from the Actions tab).
+2. Run the workflow from the Actions tab.
 
 The site is served from `/goi-app/`. That path appears in three places which must agree if the repository is ever renamed:
 
@@ -97,7 +97,7 @@ Each deploy produces a new service worker. Open copies of the app pick it up on 
 
 ## Installing as an app
 
-Open https://bunt3.github.io/goi-app/ once while online. Everything is cached on that first visit.
+While the website is published, open https://bunt3.github.io/goi-app/ once while online. Everything is cached on that first visit.
 
 **Android (Brave or Chrome):** menu (⋮) → *Add to Home screen* → *Install*. It then opens full-screen from the launcher and works without a connection.
 
@@ -129,7 +129,7 @@ The same app, packaged with [Capacitor](https://capacitorjs.com/docs) as an Andr
 | Reading text in images | tesseract.js | Google ML Kit text recognition v2, Japanese model bundled (`com.google.mlkit:text-recognition-japanese`), on the phone; tesseract stays as the fallback. ML Kit's usage reports (Google's [disclosure](https://developers.google.com/ml-kit/android-data-disclosure): device model, OS, app version, latency, image size, error codes) go to `firebaselogging.googleapis.com` and `firebaselogging-pa.googleapis.com`; `res/xml/network_security_config.xml` pins both to an impossible key so the connections fail. Adds about 20 MB (native code for 64- and 32-bit ARM) |
 | Updates | Service worker, automatic | **More → Updates → Check for updates**: one request to `api.github.com/repos/Bunt3/goi-app/releases/latest`, only when pressed (the one exception to "no requests to other sites", APK only). A newer `apk-v…` release shows its notes and a Download button that opens the APK in the browser; Android then asks to confirm the update. GitHub answers anonymous requests only for public repositories, so while the repository is private it says so and offers the releases page |
 
-**Build:** `.github/workflows/android.yml`. *Actions → Android APK → Run workflow* with *Publish a release* ticked builds the web part in Android mode with the real dictionary, builds the APK with Gradle, signs it, checks the signing certificate against the one pinned in the workflow, and publishes the Release `apk-v<version>` with the APK and its SHA-256. The version comes from `package.json` and must be raised for each release (`1.2.3` becomes versionCode `10203`). Release notes come from `android/RELEASE_NOTES.md`. Pushing a tag `apk-v<version>` does the same. Without the signing secrets a build-only run still works and produces an unsigned APK that cannot be installed.
+**Build:** `.github/workflows/android.yml`. *Actions → Android APK → Run workflow* with *Publish a release* ticked builds the web part in Android mode with the real dictionary, builds the APK with Gradle, signs it, checks the signing certificate against the one pinned in the workflow, and publishes the Release `apk-v<version>` with the APK and its SHA-256. The version comes from `package.json` and must be raised for each release (`1.2.3` becomes versionCode `10203`). Release notes come from `android/RELEASE_NOTES.md`. Pushing a tag `apk-v<version>` does the same. The build and the signing run on separate machines: npm and Gradle packages never run where the key is. Without the signing secrets a build-only run still works and produces an unsigned APK that cannot be installed.
 
 **Signing key:** repository secrets `ANDROID_KEYSTORE_BASE64` (the PKCS12 keystore, base64) and `ANDROID_KEYSTORE_PASSWORD` (store and key password; alias `goi`). The key is never in the repository. Keep an offline copy: Android installs an update only if it is signed with the same key, and without it the app would have to be uninstalled, which deletes its data.
 

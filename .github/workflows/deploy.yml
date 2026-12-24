@@ -1,8 +1,8 @@
 name: Deploy to GitHub Pages
 
+# Run by hand only: the website is retired and the phone app doesn't use it.
+# Pages on GitHub's free plan also needs the repository to be public.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
