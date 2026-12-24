@@ -10,7 +10,7 @@ A personal, offline-first Japanese vocabulary trainer. Installable PWA, one code
 - Tap any word in an example sentence to see whether it is already in the deck, and add it if not.
 - Capture: get Japanese text out of a photo, screenshot or video frame on the device, then pick words from it.
 
-Live at **https://bunt3.github.io/goi-app/**
+The Android app is the version in use. The website (https://bunt3.github.io/goi-app/) is retired and works only while it is published; see [Deploying to GitHub Pages](#deploying-to-github-pages).
 
 ## Contents
 
@@ -97,7 +97,7 @@ Each deploy produces a new service worker. Open copies of the app pick it up on 
 
 ## Installing as an app
 
-Open https://bunt3.github.io/goi-app/ once while online. Everything is cached on that first visit.
+While the website is published, open https://bunt3.github.io/goi-app/ once while online. Everything is cached on that first visit.
 
 **Android (Brave or Chrome):** menu (⋮) → *Add to Home screen* → *Install*. It then opens full-screen from the launcher and works without a connection.
 

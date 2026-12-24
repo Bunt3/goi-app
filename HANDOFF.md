@@ -4,7 +4,7 @@ For whoever picks this project up next. `CLAUDE.md` has the constraints and the 
 
 ## Where things stand
 
-- **Deployed.** `main` builds and deploys to https://bunt3.github.io/goi-app/ through `.github/workflows/deploy.yml`. Pages source is set to GitHub Actions.
+- **Website retired (2026-12-24).** The owner uses only the APK. `.github/workflows/deploy.yml` can still publish https://bunt3.github.io/goi-app/, but only when run by hand, and GitHub's free plan needs the repository to be public for it.
 - **Built so far, in order:**
   1. The original brief: FSRS-6 scheduling with caps and overdue spreading, two review directions, quick sessions, JSON export and merge import, Anki TSV, quick add, bulk paste, listening mode, furigana, seed deck, browse, stats.
   2. Automatic backup to a real file (download mode everywhere, folder mode in Chromium).
@@ -30,7 +30,7 @@ For whoever picks this project up next. `CLAUDE.md` has the constraints and the 
 - Dictionary bundled: `prepareBundledDict()` (in `ui/dict.ts`, called from `main.ts`) installs it on start with a toast, also a newer bundled version after an update. More → Dictionary says "Prepare", hides Remove.
 - **Found and fixed before any device run:** (1) Android packaging un-gzips `.gz` assets and drops the suffix, so the dictionary and OCR model would 404; the Android build now stores them plain. (2) `await`-ing a promise that resolves to a Capacitor plugin proxy calls a native `then` and hangs; `native.ts` avoids it. (3) Android's WebView ignores `<a download>`, so every backup and export would have silently done nothing; `GoiNativePlugin.saveDownload` writes to Downloads via MediaStore (Android 10+, no permission) or the system save screen (older). Callers now await the save and report failure; an automatic backup is committed only after the file is written.
 - Back button handled in `MainActivity` (WebView history, then leave). App icons from the PWA's icon; plain dark splash; `allowBackup=false` plus data-extraction rules so Android doesn't upload app data to Google's cloud backup.
-- `.github/workflows/android.yml` (manual run or `apk-v*` tag): tests, real dictionary (fails rather than ship without one), Android build, `assembleRelease`, signs with the secrets, **checks the certificate SHA-256 against the pinned value**, uploads the artifact, publishes Release `apk-v<version>` with notes from `android/RELEASE_NOTES.md`. Without secrets a build-only run produces an unsigned APK (pipeline check).
+- `.github/workflows/android.yml` (manual run or `apk-v*` tag): tests, real dictionary (fails rather than ship without one), Android build, `assembleRelease` (unsigned), then a separate job that runs no npm or Gradle code signs with the secrets, **checks the certificate SHA-256 against the pinned value**, uploads the artifact, publishes Release `apk-v<version>` with notes from `android/RELEASE_NOTES.md`. Without secrets a build-only run produces an unsigned APK (pipeline check).
 - `e2e/android-smoke.cjs` (`npm run e2e:android`) checks the Android build's web part in Chromium, including OCR with the plain model.
 - Locally verified: signed release APK builds (9.7 MB with the test dictionary; expect about 20 MB with the real one), `apksigner verify` passes, assets are where the app requests them.
 - Version raised to 1.1.0 (versionCode 10100).
@@ -215,9 +215,9 @@ Scale check done here before the real data existed, with a synthetic 210,000-ent
 
 Sole user. Target vocabulary: N1+ written business vocabulary and keigo set phrases, with casual, colloquial and slang vocabulary equally important. Studies in 5-minute bursts. Devices to support: an Android phone (Brave or Chrome) and a Windows desktop (Firefox, Brave). Wants direct answers with risks stated and sources for factual claims, and prefers that reasonable decisions are made and justified afterwards rather than asked about first.
 
-This repository is public. Keep personal details about the owner out of it: describe requirements, not the person.
+This repository has been public. Keep personal details about the owner out of it: describe requirements, not the person.
 
-Standing instruction for this repo: when a build is finished and tests pass, merge into `main` so Pages deploys.
+Standing instruction for this repo: when a build is finished and tests pass, merge into `main`. Pushing to `main` deploys nothing; APK releases come from the Android workflow.
 
 ## Third block: what was asked and what was built
 
